@@ -594,10 +594,11 @@
           ตรวจสอบวันว่าง ดูรายละเอียดการจอง และส่งคำขอใช้รถส่วนกลางได้จากทั้งคอมพิวเตอร์และสมาร์ทโฟน
         </div>
         <div class="vehicle-pill">
-          <div class="title">🚐 🛻 รถส่วนกลาง 2 คัน</div>
+          <div class="title">🚐 🛻 🛻 รถส่วนกลาง 3 คัน</div>
           <div class="meta">
             <span class="chip">รถตู้ นข 2120</span>
             <span class="chip">รถกระบะ กข 5916</span>
+            <span class="chip">รถกระบะ กต 9822</span>
             <span class="chip">พร้อมให้บริการ</span>
           </div>
         </div>
@@ -607,9 +608,9 @@
 
   <main class="wrap">
     <section class="stats">
-      <div class="stat"><div class="stat-icon">🚐</div><div class="stat-num">2</div><div class="stat-label">รถส่วนกลางทั้งหมด</div></div>
+      <div class="stat"><div class="stat-icon">🚐</div><div class="stat-num">3</div><div class="stat-label">รถส่วนกลางทั้งหมด</div></div>
       <div class="stat"><div class="stat-icon">📅</div><div class="stat-num" id="todayCount">0</div><div class="stat-label">การจองวันนี้</div></div>
-      <div class="stat"><div class="stat-icon">✅</div><div class="stat-num">2</div><div class="stat-label">รถพร้อมใช้งาน</div></div>
+      <div class="stat"><div class="stat-icon">✅</div><div class="stat-num">3</div><div class="stat-label">รถพร้อมใช้งาน</div></div>
       <div class="stat"><div class="stat-icon">⏳</div><div class="stat-num">0</div><div class="stat-label">รออนุมัติ</div></div>
     </section>
 
@@ -644,6 +645,20 @@
                 <span>ทะเบียน <strong>กข 5916</strong></span>
                 <span>จำนวน <strong>5 ที่นั่ง</strong></span>
                 <span>คนขับ <strong>นายประเสริฐ มณีวรรณ</strong></span>
+              </div>
+            </div>
+          </div>
+          <div class="status">● พร้อมใช้งาน</div>
+        </div>
+        <div class="vehicle-card">
+          <div class="vehicle-main">
+            <div class="vehicle-icon">🛻</div>
+            <div>
+              <div class="vehicle-name">รถกระบะส่วนกลาง</div>
+              <div class="vehicle-detail">
+                <span>ทะเบียน <strong>กต 9822</strong></span>
+                <span>จำนวน <strong>5 ที่นั่ง</strong></span>
+                <span>คนขับ <strong>นายพงษ์ศักดิ์ มโนพฤกษ์</strong></span>
               </div>
             </div>
           </div>
@@ -770,6 +785,7 @@
             <option value="">-- เลือกรถส่วนกลาง --</option>
             <option value="นข 2120">🚐 รถตู้ส่วนกลาง · นข 2120 · นายพงษ์ศักดิ์ มโนพฤกษ์</option>
             <option value="กข 5916">🛻 รถกระบะส่วนกลาง · กข 5916 · นายประเสริฐ มณีวรรณ</option>
+            <option value="กต 9822">🛻 รถกระบะส่วนกลาง · กต 9822 · นายพงษ์ศักดิ์ มโนพฤกษ์</option>
           </select>
         </div>
 
@@ -807,7 +823,8 @@
     let bookings = [];
     const VEHICLES = {
       "นข 2120": {vehicle:"รถตู้ส่วนกลาง", plate:"นข 2120", driver:"นายพงษ์ศักดิ์ มโนพฤกษ์"},
-      "กข 5916": {vehicle:"รถกระบะส่วนกลาง", plate:"กข 5916", driver:"นายประเสริฐ มณีวรรณ"}
+      "กข 5916": {vehicle:"รถกระบะส่วนกลาง", plate:"กข 5916", driver:"นายประเสริฐ มณีวรรณ"},
+      "กต 9822": {vehicle:"รถกระบะส่วนกลาง", plate:"กต 9822", driver:"นายพงษ์ศักดิ์ มโนพฤกษ์"}
     };
     function updateDriverDisplay(){
       const plate=document.getElementById("vehicle").value;
@@ -828,7 +845,7 @@
         const key=dateKey(y,m,d);
         const list=bookings.filter(b=>b.date===key&&b.status!=="rejected"&&b.status!=="deleted");
         const usedVehicles=new Set(list.map(b=>b.plate||b.vehicle));
-        let cls=usedVehicles.size>=2?"busy":usedVehicles.size===1?"partial":"free";
+        let cls=usedVehicles.size>=Object.keys(VEHICLES).length?"busy":usedVehicles.size>=1?"partial":"free";
         const isToday=y===today.getFullYear()&&m===today.getMonth()&&d===today.getDate();
         html+=`<div class="day ${isToday?"today":cls}" data-date="${key}">${d}</div>`;
       }
